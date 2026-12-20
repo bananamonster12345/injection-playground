@@ -1,0 +1,50 @@
+# CI for INJECTLAB. Runs everything that does not need a local model server:
+# lint, types, unit tests with coverage, Rego tests, OPA/Python parity, dashboard build.
+# The live-model suite (`pytest -m live`) and evaluation runs need Ollama / LM Studio
+# and are run locally only.
+name: ci
+on:
+  push:
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: uv sync --locked
+      - run: uv run ruff check backend tests
+      - run: uv run mypy backend/injectlab
+      - name: start OPA with the repository policies
+        run: |
+          docker run -d --name opa -p 8182:8181 -v "$PWD/policies:/policies:ro" \
+            openpolicyagent/opa:1.23.0-static run --server --addr=0.0.0.0:8181 /policies
+          for i in $(seq 1 20); do curl -sf localhost:8182/health && break; sleep 1; done
+      - run: uv run pytest -m "not live" --cov --cov-report=term-missing
+
+  rego:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker run --rm -v "$PWD/policies:/policies:ro" openpolicyagent/opa:1.23.0-static test /policies -v
+
+  dashboard:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dashboard
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: dashboard/package-lock.json
+      - run: npm ci
+      - run: npm run build

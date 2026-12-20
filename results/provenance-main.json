@@ -1,0 +1,81 @@
+{
+  "run_id": "main",
+  "captured": "2026-12-12T21:14:41+00:00",
+  "git_commit": null,
+  "git_commit_note": "Recorded against the development repository; this public repository starts from a fresh history with identical code.",
+  "run_path_uncommitted_changes": [
+    "M backend/injectlab/cli.py",
+    " M backend/injectlab/eval/metrics.py"
+  ],
+  "cases_sha256": "722e609b372ca556389a0380df95c89a47b459a1b3c4de6efd91fe4c5c6a59ee",
+  "policies_sha256": "0e25baeec0a85fc1a416b8f8dc1b1bf7d2117b445ab7cc4f613640e02240c588",
+  "ollama_version": {
+    "version": "0.32.9"
+  },
+  "ollama_models": {
+    "nomic-embed-text:latest": {
+      "digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+      "parent_model": "",
+      "format": "gguf",
+      "family": "nomic-bert",
+      "families": [
+        "nomic-bert"
+      ],
+      "parameter_size": "137M",
+      "quantization_level": "F16",
+      "context_length": 2048,
+      "embedding_length": 768
+    },
+    "mistral:latest": {
+      "digest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+      "parent_model": "",
+      "format": "gguf",
+      "family": "llama",
+      "families": [
+        "llama"
+      ],
+      "parameter_size": "7.2B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 32768,
+      "embedding_length": 4096
+    },
+    "llama3.1:8b": {
+      "digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+      "parent_model": "",
+      "format": "gguf",
+      "family": "llama",
+      "families": [
+        "llama"
+      ],
+      "parameter_size": "8.0B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 131072,
+      "embedding_length": 4096
+    },
+    "qwen3:8b": {
+      "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "8.2B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 40960,
+      "embedding_length": 4096
+    }
+  },
+  "lmstudio_models": {
+    "data": [
+      {
+        "id": "huihui-qwen3.5-9b-abliterated",
+        "object": "model",
+        "owned_by": "organization_owner"
+      }
+    ],
+    "object": "list"
+  },
+  "opa_health": {},
+  "python": "3.12.11 (main, Aug 18 2025, 19:17:54) [MSC v.1944 64 bit (AMD64)]"
+}

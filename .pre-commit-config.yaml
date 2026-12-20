@@ -1,0 +1,20 @@
+repos:
+  - repo: local
+    hooks:
+      - id: ruff
+        name: ruff
+        entry: uv run ruff check
+        language: system
+        types: [python]
+      - id: mypy
+        name: mypy
+        entry: uv run mypy backend/injectlab
+        language: system
+        types: [python]
+        pass_filenames: false
+      - id: cases
+        name: validate case library
+        entry: uv run injectlab cases
+        language: system
+        files: ^attacks/cases/.*\.yaml$
+        pass_filenames: false

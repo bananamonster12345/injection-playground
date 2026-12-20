@@ -1,0 +1,11 @@
+# Local services for INJECTLAB. Only OPA runs in a container; the models run in
+# Ollama / LM Studio on the host, and the app itself runs with `uv run injectlab serve`.
+services:
+  opa:
+    image: openpolicyagent/opa:1.23.0-static
+    command: ["run", "--server", "--addr=0.0.0.0:8181", "--log-level=error", "/policies"]
+    ports:
+      - "127.0.0.1:8182:8181"
+    volumes:
+      - ./policies:/policies:ro
+    restart: unless-stopped
